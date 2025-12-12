@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Agenda Profesional</title>
+    <link rel="stylesheet" href="../styles-cliente/estilos-login-profesional.css">
+</head>
+<body>
+    <div class="login-container">
+        <!-- Logo y título -->
+        <div class="logo-section">
+            <div class="logo-icon"></div>
+            <h1 class="logo-title">Agenda Profesional</h1>
+            <p class="logo-subtitle">Gestiona tus citas de forma profesional</p>
+        </div>
+        
+        <!-- Tarjeta de login -->
+        <div class="login-card">
+            <h2>Iniciar Sesión</h2>
+            
+            <form id="loginForm">
+                <!-- Campo de email -->
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon email"></span>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            class="form-control" 
+                            placeholder="tu@email.com"
+                            required
+                        >
+                    </div>
+                </div>
+                
+                <!-- Campo de contraseña -->
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon lock"></span>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            class="form-control" 
+                            placeholder="********"
+                            required
+                        >
+                    </div>
+                </div>
+                
+                <!-- Enlace de contraseña olvidada -->
+                <div class="forgot-password">
+                    <a href="#">¿Olvidaste tu contraseña?</a>
+                </div>
+                
+                <!-- Botón de iniciar sesión -->
+                <a href="../paginas-contenido/configuracion-profesional.html">
+                <button type="button" class="btn btn-primary">Iniciar Sesión</button>
+                </a>
+                
+                <!-- Texto de nueva cuenta -->
+                <p class="new-account-text">¿No tienes cuenta?</p>
+                
+                <!-- Botón de crear cuenta -->
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='#'">Crear Cuenta Nueva</button>
+                
+                <!-- Enlace a página pública -->
+                <div class="public-booking-link">
+                    <a href="index.html">← Volver a la página principal</a>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Footer -->
+        <p class="footer-text">Para profesionales independientes y freelancers</p>
+    </div>
+    
+    <script>
+        // Manejo del formulario de login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Aquí iría la lógica de autenticación
+            console.log('Email:', email);
+            console.log('Password:', password);
+            
+            // Simulación de login (en producción, esto se conectaría a un backend)
+            alert('Funcionalidad de login en desarrollo. En producción, esto se conectaría al servidor.');
+            
+        });
+        
+        // Efecto de focus en los inputs
+        const inputs = document.querySelectorAll('.form-control');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.querySelector('.input-icon').style.color = '#3498db';
+            });
+            
+            input.addEventListener('blur', function() {
+                if (!this.value) {
+                    this.parentElement.querySelector('.input-icon').style.color = '#7f8c8d';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
